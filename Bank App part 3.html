@@ -1,0 +1,63 @@
+<!--In class you made the calculator work — you wrote functions that read and wrote the display, attached click listeners to every key, and used if / else if / else to decide what each key should do. Now you finish the Bank App. Credit adds money to the balance. Debit takes it away. Then you add the checks that stop the app doing something silly — like debiting money Heera does not have. This part uses exactly what today's lesson taught: function, var / let / const, if / else if / else, document.getElementById, .innerText, addEventListener, and Number().-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bank App</title>
+        <link rel="stylesheet" href="Zhara.css">
+    </head>
+    <body>
+        <h1>Bank App</h1>
+        <div id="container">
+            <div id="bank-app">
+                <div id="balance-display">
+                    <p>Balance: $0.00</p>
+                </div>
+                <div id="amount-box">
+                    <label for="amount">Enter Amount:</label>
+                    <input type="number" id="amount" name="amount" step="0.01">
+                </div>
+                <div id="buttons">
+                    <button id="deposit-button">Deposit</button>
+                    <button id="withdraw-button">Withdraw</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let balance = 0.00; // Initialize balance
+
+            // Function to update the balance display
+            function updateBalanceDisplay() {
+                document.getElementById('balance-display').innerText = "Balance: $" + balance.toFixed(2);
+            }
+
+            // Function to handle deposit
+            function deposit() {
+                const amount = Number(document.getElementById('amount').value);
+                if (amount > 0) {
+                    balance += amount;
+                    updateBalanceDisplay();
+                } else {
+                    alert("Please enter a positive amount to deposit.");
+                }
+            }
+
+            // Function to handle withdrawal
+            function withdraw() {
+                const amount = Number(document.getElementById('amount').value);
+                if (amount > 0 && amount <= balance) {
+                    balance -= amount;
+                    updateBalanceDisplay();
+                } else if (amount > balance) {
+                    alert("Insufficient funds for this withdrawal.");
+                } else {
+                    alert("Please enter a positive amount to withdraw.");
+                }
+            }
+
+            // Attach event listeners to buttons
+            document.getElementById('deposit-button').addEventListener('click', deposit);
+            document.getElementById('withdraw-button').addEventListener('click', withdraw);
+        </script>
+    </body>
+</html>
